@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>ProConnect</h2>
+    <nav>
+        <a href="#">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#cadastro">Cadastro</a>
+        <a href="#admin">Admin</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Encontre profissionais perto de você</h1>
+        <p>Rápido, seguro e confiável</p>
+
+        <!-- BUSCA -->
+        <input type="text" id="busca" placeholder="Buscar serviço..." onkeyup="filtrar()">
+
+        <div class="botoes">
+            <button class="botao" onclick="filtrar()">Buscar</button>
+            <a href="#cadastro" class="botao secundario">Cadastrar</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+    <h2>Serviços</h2>
+
+    <div class="cards" id="listaServicos">
+        <div class="card">Eletricista</div>
+        <div class="card">Encanador</div>
+        <div class="card">Diarista</div>
+        <div class="card">Motorista</div>
+        <div class="card">Pedreiro</div>
+        <div class="card">Montador</div>
+        <div class="card">Faxineira</div>
+        <div class="card">Jardineiro</div>
+        <div class="card">Pintor</div>
+    </div>
+</section>
+
+<!-- CADASTRO -->
+<section class="cadastro" id="cadastro">
+    <h2>Cadastro</h2>
+
+    <!-- IMPORTANTE: IDs -->
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="text" id="servico" placeholder="Serviço">
+
+    <!-- BOTÃO COM FUNÇÃO -->
+    <button class="botao" onclick="cadastrar()">Cadastrar</button>
+</section>
+
+<!-- ADMIN -->
+<section class="admin" id="admin">
+    <h2>Área Admin</h2>
+    <p>Gerenciamento de usuários (simulado)</p>
+
+    <!-- BOTÃO COM FUNÇÃO -->
+    <button class="botao" onclick="verUsuarios()">Ver usuários</button>
+</section>
+
+<footer>
+    © 2026 ProConnect
+</footer>
+
+<!-- JS COMPLETO -->
+<script>
+let usuarios = [];
+
+// BUSCA
+function filtrar() {
+    let input = document.getElementById("busca").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        if (card.textContent.toLowerCase().includes(input)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+// CADASTRO
+function cadastrar() {
+    let nome = document.getElementById("nome").value;
+    let servico = document.getElementById("servico").value;
+
+    if (nome === "" || servico === "") {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    usuarios.push({ nome, servico });
+
+    let lista = document.getElementById("listaServicos");
+
+    let novoCard = document.createElement("div");
+    novoCard.classList.add("card");
+    novoCard.innerHTML = `<strong>${servico}</strong><br><small>${nome}</small>`;
+
+    lista.appendChild(novoCard);
+
+    document.getElementById("nome").value = "";
+    document.getElementById("servico").value = "";
+
+    alert("Cadastrado com sucesso!");
+}
+
+// ADMIN
+function verUsuarios() {
+    if (usuarios.length === 0) {
+        alert("Nenhum usuário cadastrado");
+        return;
+    }
+
+    let lista = "Usuários cadastrados:\\n\\n";
+
+    usuarios.forEach((u, i) => {
+        lista += `${i + 1}. ${u.nome} - ${u.servico}\\n`;
+    });
+
+    alert(lista);
+}
+</script>
+
+</body>
+</html>
